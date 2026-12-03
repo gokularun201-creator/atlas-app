@@ -170,7 +170,7 @@ class CatalogTest(unittest.TestCase):
     def test_catalog_shape(self):
         catalog = publish.render_catalog([sample_pack()])
         self.assertEqual(catalog["schema"], 1)
-        self.assertEqual(catalog["release"], "https://github.com/wangzan101/Mika/releases/download/voice-models-v1/")
+        self.assertEqual(catalog["release"], "https://github.com/gokularun201-creator/atlas-app/releases/download/voice-models-v1/")
         pack = catalog["packs"][0]
         self.assertEqual(
             list(pack),

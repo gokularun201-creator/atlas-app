@@ -40,7 +40,7 @@
     <uses-permission android:name="android.permission.health.WRITE_WEIGHT" />
     <!-- 按住说话时录音，转成文字；用户浏览器里的网页要麦克风时也用它。 -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
-    <!-- 用户浏览器里的网页要摄像头（Mika 自己拍照走系统相机，不用这个权限）；网页请求时先弹框问用户。 -->
+    <!-- 用户浏览器里的网页要摄像头（Atlas 自己拍照走系统相机，不用这个权限）；网页请求时先弹框问用户。 -->
     <uses-permission android:name="android.permission.CAMERA" />
     <!-- 用户浏览器里的网页要定位；网页请求时先弹框问用户。 -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
@@ -87,7 +87,7 @@
         tools:ignore="ProtectedPermissions" />
 
     <!-- 对话页附件可以拍照(走系统相机),声明用到相机、但不是必需:没有相机的设备照常安装。
-         有的系统按 APK 特征给应用分类,不声明时 Mika 可能被当成游戏、限制刷新率;这条声明要留着 -->
+         有的系统按 APK 特征给应用分类,不声明时 Atlas 可能被当成游戏、限制刷新率;这条声明要留着 -->
     <uses-feature
         android:name="android.hardware.camera"
         android:required="false" />
@@ -160,7 +160,7 @@
     </queries>
 
     <application
-        android:name=".MikaApp"
+        android:name=".AtlasApp"
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:supportsRtl="true"
@@ -175,13 +175,13 @@
             android:enableOnBackInvokedCallback="true"
             android:exported="true"
             android:launchMode="singleTask"
-            android:theme="@style/Theme.Mika"
+            android:theme="@style/Theme.Atlas"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- 覆盖磁贴长按的系统默认应用详情页，直接回到 Mika。 -->
+            <!-- 覆盖磁贴长按的系统默认应用详情页，直接回到 Atlas。 -->
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -233,7 +233,7 @@
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard|uiMode|density"
             android:exported="false"
             android:windowSoftInputMode="adjustResize"
-            android:theme="@style/Theme.Mika" />
+            android:theme="@style/Theme.Atlas" />
 
         <!-- 小应用:只从 App 内进(侧栏、卡片、桌面快捷方式都经 App 自己的 intent),不导出。每个小应用在最近任务里各占一格:
              intent 按小应用 id 区分(setIdentifier),documentLaunchMode 让同一个小应用回到已有的那一格;转屏、深浅色不重建 -->
@@ -243,18 +243,18 @@
             android:documentLaunchMode="intoExisting"
             android:exported="false"
             android:taskAffinity="${applicationId}.miniapp"
-            android:theme="@style/Theme.Mika"
+            android:theme="@style/Theme.Atlas"
             android:windowSoftInputMode="adjustResize" />
 
-        <!-- 添加小应用(设计稿 §12.2):别的 App「打开方式」「分享」来的 .mikaapp,也接应用内的导入、目录下载、对话附件。
-             只收 content:// 地址(代码里再拒掉 file:// 和 Mika 自己的内容提供方);先给人看、点了添加才装 -->
+        <!-- 添加小应用(设计稿 §12.2):别的 App「打开方式」「分享」来的 .atlasapp,也接应用内的导入、目录下载、对话附件。
+             只收 content:// 地址(代码里再拒掉 file:// 和 Atlas 自己的内容提供方);先给人看、点了添加才装 -->
         <activity
             android:name=".miniapp.MiniAppImportActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard|uiMode|density"
             android:exported="true"
             android:label="@string/miniapp_import_title"
             android:taskAffinity="${applicationId}.miniapp"
-            android:theme="@style/Theme.Mika">
+            android:theme="@style/Theme.Atlas">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -262,9 +262,9 @@
                 <data android:host="*" />
                 <data android:mimeType="application/zip" />
                 <data android:mimeType="application/octet-stream" />
-                <data android:pathPattern=".*\\.mikaapp" />
-                <data android:pathPattern=".*\\..*\\.mikaapp" />
-                <data android:pathPattern=".*\\..*\\..*\\.mikaapp" />
+                <data android:pathPattern=".*\\.atlasapp" />
+                <data android:pathPattern=".*\\..*\\.atlasapp" />
+                <data android:pathPattern=".*\\..*\\..*\\.atlasapp" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
@@ -280,7 +280,7 @@
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard|uiMode|density"
             android:exported="false"
             android:windowSoftInputMode="adjustResize"
-            android:theme="@style/Theme.Mika" />
+            android:theme="@style/Theme.Atlas" />
 
         <!-- 网页接管:把后台的网页标签(同一个 WebView)拿到主屏给用户处理 -->
         <activity
@@ -292,7 +292,7 @@
             android:taskAffinity=""
             android:windowSoftInputMode="adjustResize" />
 
-        <!-- 兼容性自检在 Mika 虚拟屏上操作的测试页。对外开放只为让内置助手(shell)按组件名把它开到 Mika 的屏上:
+        <!-- 兼容性自检在 Atlas 虚拟屏上操作的测试页。对外开放只为让内置助手(shell)按组件名把它开到 Atlas 的屏上:
              调用方必须持有 INTERACT_ACROSS_USERS_FULL,shell 有,普通 App 没有;没有 intent-filter。单独一个任务,不进最近任务 -->
         <activity
             android:name=".selfcheck.SelfCheckTargetActivity"
@@ -316,7 +316,7 @@
         </service>
 
         <service
-            android:name=".a11y.MikaAccessibilityService"
+            android:name=".a11y.AtlasAccessibilityService"
             android:exported="true"
             android:label="@string/app_name"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
@@ -330,9 +330,9 @@
 
         <!-- 默认数字助理(app/assist/ 只放这几个入口,实现在 app/assistant/):系统只认 BIND_VOICE_INTERACTION 绑定;
              RecognitionService 是成为可选助理的硬性要求,只是占位。全名不能改,系统设置里存着它们。
-             MikaAssistActivity 接按 Activity 启动助手的入口(ASSIST / VOICE_COMMAND),有的系统不把语音交互服务交给第三方,只走这条。 -->
+             AtlasAssistActivity 接按 Activity 启动助手的入口(ASSIST / VOICE_COMMAND),有的系统不把语音交互服务交给第三方,只走这条。 -->
         <activity
-            android:name=".assist.MikaAssistActivity"
+            android:name=".assist.AtlasAssistActivity"
             android:excludeFromRecents="true"
             android:exported="true"
             android:label="@string/app_name"
@@ -349,7 +349,7 @@
             </intent-filter>
         </activity>
         <service
-            android:name=".assist.MikaVoiceInteractionService"
+            android:name=".assist.AtlasVoiceInteractionService"
             android:exported="true"
             android:label="@string/app_name"
             android:permission="android.permission.BIND_VOICE_INTERACTION">
@@ -361,11 +361,11 @@
                 android:resource="@xml/voice_interaction" />
         </service>
         <service
-            android:name=".assist.MikaVoiceSessionService"
+            android:name=".assist.AtlasVoiceSessionService"
             android:exported="true"
             android:permission="android.permission.BIND_VOICE_INTERACTION" />
         <service
-            android:name=".assist.MikaRecognitionService"
+            android:name=".assist.AtlasRecognitionService"
             android:exported="true"
             android:label="@string/app_name">
             <intent-filter>
@@ -405,7 +405,7 @@
 
         <!-- 通话:Telecom 绑定伴侣 InCallService,系统电话仍用自己的通话界面;前台服务在锁屏时撑住进程。 -->
         <service
-            android:name=".calls.MikaInCallService"
+            android:name=".calls.AtlasInCallService"
             android:exported="true"
             android:permission="android.permission.BIND_INCALL_SERVICE">
             <intent-filter>
@@ -536,7 +536,7 @@
                 android:resource="@xml/miniapp_files" />
         </provider>
 
-        <!-- 走网络代理时 Mika 自己下的更新安装包:只读交给系统安装器,不对外导出,安装时临时授权 -->
+        <!-- 走网络代理时 Atlas 自己下的更新安装包:只读交给系统安装器,不对外导出,安装时临时授权 -->
         <provider
             android:name=".about.UpdateFilesProvider"
             android:authorities="${applicationId}.updatefiles"
@@ -587,7 +587,7 @@
             android:name=".task.ExternalScheduleReceiver"
             android:exported="true">
             <intent-filter>
-                <action android:name="com.wangzan101.mika.SCHEDULE" />
+                <action android:name="com.gokularun.atlas.SCHEDULE" />
             </intent-filter>
         </receiver>
         <receiver android:name=".teach.TeachReceiver" android:exported="false" />

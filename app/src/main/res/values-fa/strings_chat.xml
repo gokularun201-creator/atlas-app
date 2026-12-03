@@ -207,7 +207,7 @@
     <string name="chat_branch_attachments_readd">پیوست‌های موردنظر را دوباره اضافه کنید</string>
     <string name="chat_select_hint">برای انتخاب، متن را لمس کنید و نگه دارید</string>
     <string name="chat_quote_remove">حذف نقل‌قول</string>
-    <string name="chat_quoting_mika">نقل‌قول از میکا: %1$s</string>
+    <string name="chat_quoting_atlas">نقل‌قول از میکا: %1$s</string>
     <string name="chat_quoting_you">نقل‌قول از شما: %1$s</string>
     <string name="chat_edit_message">ویرایش پیام</string>
     <string name="chat_withdraw_message">پس گرفتن پیام</string>
@@ -233,7 +233,7 @@
     <string name="follow_up_already_started">این مورد قبلاً شروع شده است؛ در صورت نیاز مستقیماً آن را متوقف کنید</string>
     <string name="chat_placeholder_queue">کار بعدی را بنویسید…</string>
     <string name="steer_received_paused">متوجه شدم؛ هنگام ادامهٔ کار اعمال می‌شود</string>
-    <string name="chat_example_github_star">نشانی https://github.com/wangzan101/mika را باز کن و به پروژه ستاره بده.</string>
+    <string name="chat_example_github_star">نشانی https://github.com/gokularun201-creator/atlas-app را باز کن و به پروژه ستاره بده.</string>
     <string name="drawer_search_clear">پاک کردن جست‌وجو</string>
     <string name="drawer_search_empty">هیچ گفتگویی با «%1$s» مطابقت ندارد</string>
     <string name="drawer_search_empty_hint">در عنوان‌ها و متن گفتگوها جست‌وجو می‌کند</string>
@@ -291,7 +291,7 @@
     <string name="chat_example_schedule_title">تنظیم یادآور روزانه</string>
     <string name="chat_example_pdf">PDFای که میفرستم را در یک خلاصه کوتاه جمعبندی کن</string>
     <string name="chat_example_schedule">هر روز صبح ساعت ۸ یادم بینداز هوا را چک کنم</string>
-    <string name="chat_empty_value">یک جمله بگو، Mika کار را تمام می‌کند</string>
+    <string name="chat_empty_value">یک جمله بگو، Atlas کار را تمام می‌کند</string>
     <string name="saved_task_save">ذخیره به‌عنوان کار</string>
     <string name="task_field_add">افزودن فیلد</string>
     <string name="task_field_name">نام فیلد</string>
@@ -303,8 +303,8 @@
     <string name="chat_audio_play">پخش</string>
     <string name="chat_audio_stop">توقف</string>
     <string name="plus_clipboard">تخته‌شمار</string>
-    <string name="plus_sub_teach">یک بار نشان بده تا Mika یاد بگیرد</string>
-    <string name="plus_skills_empty">هنوز مهارت شخصی نداری. مهارت‌هایی که Mika از کارهای انجام‌شده یاد می‌گیرد اینجا نمایش داده می‌شوند.</string>
+    <string name="plus_sub_teach">یک بار نشان بده تا Atlas یاد بگیرد</string>
+    <string name="plus_skills_empty">هنوز مهارت شخصی نداری. مهارت‌هایی که Atlas از کارهای انجام‌شده یاد می‌گیرد اینجا نمایش داده می‌شوند.</string>
     <string name="plus_clipboard_empty">متنی برای چسباندن از تخته‌شمار نیست</string>
     <string name="plus_skill_directive">از مهارت «%1$s» استفاده کن: </string>
     <string name="plus_reuse">ذخیره‌شده‌ها</string>
@@ -322,12 +322,12 @@
     <string name="chat_idea_screenshot">آخرین اسکرین‌شاتم را پیدا کن</string>
     <string name="chat_idea_meeting">فردا ساعت ۳ بعدازظهر یک جلسه اضافه کن</string>
     <!-- 空对话推广卡上的一句话说明;完整提示词点了才填进输入框 -->
-    <string name="chat_example_github_star_blurb">از پروژهٔ متن‌باز Mika حمایت کن</string>
+    <string name="chat_example_github_star_blurb">از پروژهٔ متن‌باز Atlas حمایت کن</string>
     <string name="chat_example_follow_blurb">سازنده را دنبال کن و به گفت‌وگو بپیوند</string>
     <string name="chat_example_group_summary_blurb">خلاصهٔ پیام‌های خوانده‌نشدهٔ امروز در یک خط</string>
-    <string name="chat_example_share_title">Mika را با یک دوست به اشتراک بگذار</string>
+    <string name="chat_example_share_title">Atlas را با یک دوست به اشتراک بگذار</string>
     <string name="chat_example_share_blurb">به کسی که لازمش دارد معرفی کن</string>
-    <string name="chat_example_share">لینک پروژه Mika https://github.com/wangzan101/mika را با یک دوست به اشتراک بگذار و بگو که می‌تواند گوشی را برایش کار کند.</string>
+    <string name="chat_example_share">لینک پروژه Atlas https://github.com/gokularun201-creator/atlas-app را با یک دوست به اشتراک بگذار و بگو که می‌تواند گوشی را برایش کار کند.</string>
     <string name="chat_video">ویدیو</string>
     <string name="chat_video_play">پخش</string>
 </resources>

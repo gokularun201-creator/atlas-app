@@ -1,4 +1,4 @@
-module github.com/wangzan101/Mika/companions/relay
+module github.com/gokularun201-creator/atlas-app/companions/relay
 
 go 1.23
 

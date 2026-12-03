@@ -26,5 +26,5 @@
     <string name="device_dirs_entry">راهنماهای پوشه</string>
     <string name="device_dirs_source_preset">پیش‌فرض</string>
     <string name="device_dirs_source_user">ویرایش‌شده توسط شما</string>
-    <string name="device_dirs_source_mika">ویرایش‌شده توسط میکا</string>
+    <string name="device_dirs_source_atlas">ویرایش‌شده توسط میکا</string>
 </resources>

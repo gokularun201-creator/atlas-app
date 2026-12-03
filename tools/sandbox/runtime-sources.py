@@ -81,7 +81,7 @@ def collect_wheels(out, only, index):
     was therefore never collected and nothing said so.
     """
     lock = json.load(open(PIP_LOCK, encoding="utf-8"))
-    if lock.get("spec") != "mika.pip-requires/v1":
+    if lock.get("spec") != "atlas.pip-requires/v1":
         sys.exit(f"runtime-sources: {PIP_LOCK}: unknown spec {lock.get('spec')}")
     for w in lock.get("wheels", []):
         if not COPYLEFT.search(w.get("license", "")):

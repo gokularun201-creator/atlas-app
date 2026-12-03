@@ -2,16 +2,16 @@
 
 [简体中文](agent-quickstart.md) | English
 
-For AI agents on a computer: follow these fixed steps to install Mika and connect the phone, without weighing options. Full details: [Install](computer-install.en.md) and [CLI](cli.en.md).
+For AI agents on a computer: follow these fixed steps to install Atlas and connect the phone, without weighing options. Full details: [Install](computer-install.en.md) and [CLI](cli.en.md).
 
 ## 1. Resolve the latest release tag
 
 ```sh
-curl -s https://api.github.com/repos/wangzan101/Mika/releases/latest   # read tag_name
+curl -s https://api.github.com/repos/gokularun201-creator/atlas-app/releases/latest   # read tag_name
 ```
 
 ```powershell
-(Invoke-RestMethod https://api.github.com/repos/wangzan101/Mika/releases/latest).tag_name
+(Invoke-RestMethod https://api.github.com/repos/gokularun201-creator/atlas-app/releases/latest).tag_name
 ```
 
 Below, `<tag>` is that value (e.g. `v0.1.31`) and `<ver>` is the version without the `v` (e.g. `0.1.31`).
@@ -19,32 +19,32 @@ Below, `<tag>` is that value (e.g. `v0.1.31`) and `<ver>` is the version without
 ## 2. CLI or Skill
 
 - Agent supports skills: **install the Skill by default**; it bundles the CLI script.
-- Otherwise install the CLI: `pipx install 'git+https://github.com/wangzan101/Mika.git@<tag>#subdirectory=companions/mika'`.
+- Otherwise install the CLI: `pipx install 'git+https://github.com/gokularun201-creator/atlas-app.git@<tag>#subdirectory=companions/atlas'`.
 
 ## 3. Install the Skill
 
-`<skills-directory>` is your agent's skills directory, as given in that agent's own documentation; the Skill goes into a `mika` folder inside it.
+`<skills-directory>` is your agent's skills directory, as given in that agent's own documentation; the Skill goes into a `atlas` folder inside it.
 
 POSIX:
 
 ```sh
-curl -L -o mika.zip https://github.com/wangzan101/Mika/archive/refs/tags/<tag>.zip
-unzip -q mika.zip -d mika-src
-mkdir -p <skills-directory> && cp -R mika-src/Mika-<ver>/companions/mika <skills-directory>/mika
-python3 <skills-directory>/mika/scripts/mika_cli.py --version
+curl -L -o atlas.zip https://github.com/gokularun201-creator/atlas-app/archive/refs/tags/<tag>.zip
+unzip -q atlas.zip -d atlas-src
+mkdir -p <skills-directory> && cp -R atlas-src/Atlas-<ver>/companions/atlas <skills-directory>/atlas
+python3 <skills-directory>/atlas/scripts/atlas_cli.py --version
 ```
 
 Windows PowerShell:
 
 ```powershell
-Invoke-WebRequest https://github.com/wangzan101/Mika/archive/refs/tags/<tag>.zip -OutFile mika.zip
-Expand-Archive mika.zip -DestinationPath mika-src
+Invoke-WebRequest https://github.com/gokularun201-creator/atlas-app/archive/refs/tags/<tag>.zip -OutFile atlas.zip
+Expand-Archive atlas.zip -DestinationPath atlas-src
 New-Item -ItemType Directory -Force "<skills-directory>" | Out-Null
-Copy-Item -Recurse mika-src\Mika-<ver>\companions\mika "<skills-directory>\mika"
-py -3 "<skills-directory>\mika\scripts\mika_cli.py" --version
+Copy-Item -Recurse atlas-src\Atlas-<ver>\companions\atlas "<skills-directory>\atlas"
+py -3 "<skills-directory>\atlas\scripts\atlas_cli.py" --version
 ```
 
-Interpreter: `py -3` on Windows, `python3` elsewhere. With only the Skill, `mika` below means `python3 <skills-directory>/mika/scripts/mika_cli.py` (`py -3 ...` on Windows).
+Interpreter: `py -3` on Windows, `python3` elsewhere. With only the Skill, `atlas` below means `python3 <skills-directory>/atlas/scripts/atlas_cli.py` (`py -3 ...` on Windows).
 
 ## 4. Connect
 
@@ -52,23 +52,23 @@ Use the connection method the user picked on the phone (Settings › Advanced �
 
 1. USB: use authorized ADB.
    ```sh
-   mika devices --json
-   mika connect --device SERIAL --json
+   atlas devices --json
+   atlas connect --device SERIAL --json
    ```
    With more than one phone online, ask the user which one and keep using it.
 2. Wi-Fi / private VPN: use the HTTP address and token file path the user gives you (read the token from the file only; never show it):
    ```sh
-   mika --url http://PHONE:8765 --token-file /path/to/token doctor --json
+   atlas --url http://PHONE:8765 --token-file /path/to/token doctor --json
    ```
 
-State `unauthorized`: ask the user to allow USB debugging on the phone. `offline`: ask them to replug the cable. Connection information unreadable (`connection_info`): ask them to unlock the phone and open Mika once, then run `connect` again.
+State `unauthorized`: ask the user to allow USB debugging on the phone. `offline`: ask them to replug the cable. Connection information unreadable (`connection_info`): ask them to unlock the phone and open Atlas once, then run `connect` again.
 
 ## Export a run record
 
 If a task is stuck or the result looks wrong, pull the redacted record (the same events as the phone's process view, without screenshot files) and line it up with `task status`:
 
 ```sh
-mika task export TASK_OR_RUN_ID --json
+atlas task export TASK_OR_RUN_ID --json
 ```
 
 The header states `task_id`, `conversation_id` and run_id. `partial: true` means it is still in progress. An unknown id is an explicit error, not an empty record.

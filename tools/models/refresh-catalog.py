@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Rebuild core/src/main/resources/models/catalog.json from models.dev (MIT).
 
-Only the providers Mika ships presets for are kept, keyed by the preset's base URL,
-and only the fields Mika fills when a provider's own model list leaves them out:
+Only the providers Atlas ships presets for are kept, keyed by the preset's base URL,
+and only the fields Atlas fills when a provider's own model list leaves them out:
 context window, image input, tool calls, reasoning.
 
     python3 tools/models/refresh-catalog.py            # downloads https://models.dev/api.json

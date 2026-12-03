@@ -32,7 +32,7 @@
 | [chatgpt-signin-check.md](chatgpt-signin-check.md) | 上手机之前，在电脑上用 App 同一套代码走一遍「用 ChatGPT 登录」 |
 | [personal-agent.md](personal-agent.md) | 长期个人主会话、独立任务委派与结果回流 |
 | [remote-mcp.md](remote-mcp.md) | 自托管远程 CLI / MCP 的部署、手机鉴权和断线语义；[英文部署说明](../../companions/relay/README.md) |
-| [teach-mika.md](teach-mika.md) | 人工示范怎样收成待确认的知识型技能 |
+| [teach-atlas.md](teach-atlas.md) | 人工示范怎样收成待确认的知识型技能 |
 | [anywhere.md](anywhere.md) | 只读 Web 控制台的手机端端点：对话与运行状态的契约、安全边界、已知限制与验证；网关侧见 [CONSOLE.md](../../companions/relay/CONSOLE.md)（英文） |
 | [assistant.md](assistant.md) | 默认数字助理：长按电源键叫出、系统交来的屏幕、和胶囊共用的发送与语音识别的影响 |
 | [capsule-controls.md](capsule-controls.md) | 悬浮胶囊：贴边半圆、快捷设置磁贴、全屏自动隐藏、扇形入口与对话页小画面缩放 |
@@ -40,7 +40,7 @@
 | [doubao-asr.md](doubao-asr.md) | 豆包流式语音识别：凭据配置、实时识别路径与费用边界 |
 | [live-asr.md](live-asr.md) | 千问实时语音识别：自建识别服务怎么部署，以及接阿里云百炼 |
 | [wechat-images.md](wechat-images.md) | 微信本人私聊通道里收发图片 |
-| [adb-logs.md](adb-logs.md) | 用 Mika Logs 检查包在 USB 连接的手机上读取完整运行日志 |
+| [adb-logs.md](adb-logs.md) | 用 Atlas Logs 检查包在 USB 连接的手机上读取完整运行日志 |
 
 ## 记录
 
